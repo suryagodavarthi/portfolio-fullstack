@@ -1,0 +1,67 @@
+<div class="portfolio-container" *ngIf="selected; else noData">
+  <button (click)="load()" aria-label="Refresh data">Refresh Portfolio Data</button>
+
+  <header class="header">
+    <h1>{{ selected.fullName }}</h1>
+    <p>📧 <a href="mailto:{{ selected.email }}">{{ selected.email }}</a> | 📱 {{ selected.phone }}</p>
+    <p>
+      <a [href]="selected.linkedIn" target="_blank" rel="noopener noreferrer">LinkedIn</a> |
+      <a [href]="selected.gitHub" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </p>
+    <p>{{ selected.summary }}</p>
+  </header>
+
+  <section *ngIf="selected.education?.length">
+    <h2>Education</h2>
+    <ul>
+      <li *ngFor="let edu of selected.education">
+        <strong>{{ edu.degree }}</strong>,
+        {{ edu.institution }} — {{ edu.location }} ({{ edu.duration }})
+        <br />CGPA: {{ edu.cgpa }}
+      </li>
+    </ul>
+  </section>
+
+  <section *ngIf="selected.experience?.length">
+    <h2>Experience</h2>
+    <div *ngFor="let exp of selected.experience" class="experience-item">
+      <h3>{{ exp.role }} at {{ exp.company }}</h3>
+      <p>{{ exp.duration }} | {{ exp.location }}</p>
+      <ul>
+        <li *ngFor="let responsibility of exp.responsibilities">
+          {{ responsibility }}
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section *ngIf="selected.projects?.length">
+    <h2>Projects</h2>
+    <div *ngFor="let project of selected.projects" class="project-item">
+      <h3>{{ project.name }}</h3>
+      <p>{{ project.description }}</p>
+      <p><strong>Technologies:</strong> {{ project.technologies.join(', ') }}</p>
+      <ul>
+        <li *ngFor="let highlight of project.highlights">{{ highlight }}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section *ngIf="selected.skills?.length">
+    <h2>Skills</h2>
+    <p>{{ selected.skills.join(', ') }}</p>
+  </section>
+
+  <section *ngIf="selected.certifications?.length">
+    <h2>Certifications</h2>
+    <ul>
+      <li *ngFor="let cert of selected.certifications">
+        {{ cert }}
+      </li>
+    </ul>
+  </section>
+</div>
+
+<ng-template #noData>
+  <p>No portfolio data available.</p>
+</ng-template>

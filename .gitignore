@@ -1,0 +1,17 @@
+# Backend ignores
+PortfolioApi/bin/
+PortfolioApi/obj/
+PortfolioApi/*.user
+PortfolioApi/*.suo
+
+# Frontend ignores
+portfolio-ui/node_modules/
+portfolio-ui/dist/
+portfolio-ui/out-tsc/
+portfolio-ui/.angular/cache
+
+# OS and Editor ignores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
